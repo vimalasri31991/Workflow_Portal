@@ -1,0 +1,34 @@
+package hvd.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import hvd.entity.Leave;
+import hvd.service.LeaveService;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/leaves")
+@CrossOrigin(origins = "http://localhost:5173")
+public class LeaveController {
+
+    @Autowired
+    private LeaveService service;
+
+    @PostMapping
+    public Leave create(@RequestBody Leave leave) {
+
+        System.out.println("Leave Type : " + leave.getLeaveType());
+        System.out.println("From Date  : " + leave.getFromDate());
+        System.out.println("To Date    : " + leave.getToDate());
+        System.out.println("Reason     : " + leave.getReason());
+
+        return service.saveLeave(leave);
+    }
+
+    @GetMapping
+    public List<Leave> getAll() {
+        return service.getAllLeaves();
+    }
+}

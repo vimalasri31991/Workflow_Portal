@@ -1,0 +1,8 @@
+//package hvd.repository;
+//
+//import org.springframework.data.jpa.repository.JpaRepository;
+//import hvd.entity.WorkflowLog;
+//
+//public interface WorkflowLogRepository extends JpaRepository<WorkflowLog, Long> {
+//
+//}

@@ -1,0 +1,27 @@
+package hvd.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import hvd.entity.Review;
+import hvd.service.ReviewService;
+
+@RestController
+@RequestMapping("/review")
+public class ReviewController {
+
+    @Autowired
+    ReviewService RS;
+
+    @PostMapping("/save")
+    public Object saveReview(@RequestBody Review R)
+    {
+        return RS.saveReview(R);
+    }
+
+    @GetMapping("/all")
+    public Object getAllReviews()
+    {
+        return RS.getAllReviews();
+    }
+}

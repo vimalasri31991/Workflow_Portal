@@ -1,0 +1,27 @@
+package hvd.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import hvd.entity.WorkflowLog;
+import hvd.service.WorkflowLogService;
+
+@RestController
+@RequestMapping("/workflowlog")
+public class WorkflowLogController {
+
+    @Autowired
+    WorkflowLogService WS;
+
+    @PostMapping("/save")
+    public Object saveLog(@RequestBody WorkflowLog W)
+    {
+        return WS.saveLog(W);
+    }
+
+    @GetMapping("/all")
+    public Object getAllLogs()
+    {
+        return WS.getAllLogs();
+    }
+}

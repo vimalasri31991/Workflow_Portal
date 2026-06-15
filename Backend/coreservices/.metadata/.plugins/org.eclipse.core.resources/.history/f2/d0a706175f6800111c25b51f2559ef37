@@ -1,0 +1,47 @@
+//package hvd.service;
+//
+//import java.util.HashMap;
+//import java.util.Map;
+//
+//import org.springframework.beans.factory.annotation.Autowired;
+//import org.springframework.stereotype.Service;
+//
+//import hvd.entity.WorkflowLog;
+//import hvd.repository.WorkflowLogRepository;
+//
+//@Service
+//public class WorkflowLogService {
+//
+//    @Autowired
+//    WorkflowLogRepository WR;
+//
+//    public Object saveLog(WorkflowLog W)
+//    {
+//        Map<String,Object> response = new HashMap<>();
+//
+//        try
+//        {
+//            WR.save(W);
+//
+//            response.put("code",200);
+//            response.put("message","Workflow Log saved successfully");
+//        }
+//        catch(Exception e)
+//        {
+//            response.put("code",500);
+//            response.put("message",e.getMessage());
+//        }
+//
+//        return response;
+//    }
+//
+//    public Object getAllLogs()
+//    {
+//        Map<String,Object> response = new HashMap<>();
+//
+//        response.put("code",200);
+//        response.put("data",WR.findAll());
+//
+//        return response;
+//    }
+//}

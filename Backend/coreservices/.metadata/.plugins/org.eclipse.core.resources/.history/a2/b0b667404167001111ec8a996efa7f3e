@@ -1,0 +1,13 @@
+package hvd.repository;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import hvd.entity.RoleAssignments;
+
+public interface RoleAssignmentsRepository extends JpaRepository<RoleAssignments, Long>{
+
+    List<RoleAssignments> findByRoleId(Long roleId);
+
+}

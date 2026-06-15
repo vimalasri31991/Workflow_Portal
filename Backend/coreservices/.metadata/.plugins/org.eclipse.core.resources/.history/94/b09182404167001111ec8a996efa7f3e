@@ -1,0 +1,27 @@
+package hvd.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import hvd.entity.Approval;
+import hvd.service.ApprovalService;
+
+@RestController
+@RequestMapping("/approval")
+public class ApprovalController {
+
+    @Autowired
+    ApprovalService AS;
+
+    @PostMapping("/save")
+    public Object saveApproval(@RequestBody Approval A)
+    {
+        return AS.saveApproval(A);
+    }
+
+    @GetMapping("/all")
+    public Object getAllApprovals()
+    {
+        return AS.getAllApprovals();
+    }
+}

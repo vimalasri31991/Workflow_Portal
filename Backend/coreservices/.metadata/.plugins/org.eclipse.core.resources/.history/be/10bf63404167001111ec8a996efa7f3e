@@ -1,0 +1,8 @@
+package hvd.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import hvd.entity.PortalModules;
+
+public interface PortalModulesRepository extends JpaRepository<PortalModules, Long>{
+
+}

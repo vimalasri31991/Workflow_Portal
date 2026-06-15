@@ -1,0 +1,47 @@
+package hvd.service;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import hvd.entity.Review;
+import hvd.repository.ReviewRepository;
+
+@Service
+public class ReviewService {
+
+    @Autowired
+    ReviewRepository RR;
+
+    public Object saveReview(Review R)
+    {
+        Map<String,Object> response = new HashMap<>();
+
+        try
+        {
+            RR.save(R);
+
+            response.put("code",200);
+            response.put("message","Review saved successfully");
+        }
+        catch(Exception e)
+        {
+            response.put("code",500);
+            response.put("message",e.getMessage());
+        }
+
+        return response;
+    }
+
+    public Object getAllReviews()
+    {
+        Map<String,Object> response = new HashMap<>();
+
+        response.put("code",200);
+        response.put("data",RR.findAll());
+
+        return response;
+    }
+}

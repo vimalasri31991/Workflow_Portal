@@ -1,0 +1,47 @@
+//package hvd.service;
+//
+//import java.util.HashMap;
+//import java.util.Map;
+//
+//import org.springframework.beans.factory.annotation.Autowired;
+//import org.springframework.stereotype.Service;
+//
+//import hvd.entity.Approval;
+//import hvd.repository.ApprovalRepository;
+//
+//@Service
+//public class ApprovalService {
+//
+//    @Autowired
+//    ApprovalRepository AR;
+//
+//    public Object saveApproval(Approval A)
+//    {
+//        Map<String,Object> response = new HashMap<>();
+//
+//        try
+//        {
+//            AR.save(A);
+//
+//            response.put("code",200);
+//            response.put("message","Approval saved");
+//        }
+//        catch(Exception e)
+//        {
+//            response.put("code",500);
+//            response.put("message",e.getMessage());
+//        }
+//
+//        return response;
+//    }
+//
+//    public Object getAllApprovals()
+//    {
+//        Map<String,Object> response = new HashMap<>();
+//
+//        response.put("code",200);
+//        response.put("data",AR.findAll());
+//
+//        return response;
+//    }
+//}
